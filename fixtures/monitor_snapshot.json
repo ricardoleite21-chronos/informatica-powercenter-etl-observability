@@ -1,0 +1,12 @@
+{
+  "as_of": "2025-11-08T05:30:00-03:00",
+  "workflows": [
+    {"name":"wf_LAB_STAGING","run_id":"LAB-001","status":"SUCCESS","start_due":"2025-11-08T01:00:00-03:00","finish_due":"2025-11-08T01:30:00-03:00","started_at":"2025-11-08T00:58:00-03:00","ended_at":"2025-11-08T01:20:00-03:00","successful_history_minutes":[22,25,23],"predecessors":[]},
+    {"name":"wf_LAB_DIM_STUDENT","run_id":"LAB-002","status":"SUCCESS","start_due":"2025-11-08T01:40:00-03:00","finish_due":"2025-11-08T02:00:00-03:00","started_at":"2025-11-08T01:21:00-03:00","ended_at":"2025-11-08T01:45:00-03:00","successful_history_minutes":[20,22,25],"predecessors":["wf_LAB_STAGING"]},
+    {"name":"wf_LAB_DIM_COURSE","run_id":"LAB-003","status":"SUCCESS","start_due":"2025-11-08T01:40:00-03:00","finish_due":"2025-11-08T02:00:00-03:00","started_at":"2025-11-08T01:23:00-03:00","ended_at":"2025-11-08T01:48:00-03:00","successful_history_minutes":[24,25,26],"predecessors":["wf_LAB_STAGING"]},
+    {"name":"wf_LAB_FACT_ASSESSMENTS","run_id":"LAB-004","status":"RUNNING","start_due":"2025-11-08T02:15:00-03:00","finish_due":"2025-11-08T04:00:00-03:00","started_at":"2025-11-08T02:02:00-03:00","ended_at":null,"successful_history_minutes":[70,75,80,82,85],"predecessors":["wf_LAB_DIM_STUDENT","wf_LAB_DIM_COURSE"]},
+    {"name":"wf_LAB_KPI_ACADEMIC","run_id":null,"status":"WAITING","start_due":"2025-11-08T04:10:00-03:00","finish_due":"2025-11-08T06:00:00-03:00","started_at":null,"ended_at":null,"successful_history_minutes":[10,12,13],"predecessors":["wf_LAB_FACT_ASSESSMENTS"]},
+    {"name":"wf_LAB_EXPORT","run_id":"LAB-005","status":"FAILED","start_due":"2025-11-08T02:00:00-03:00","finish_due":"2025-11-08T03:00:00-03:00","started_at":"2025-11-08T01:55:00-03:00","ended_at":"2025-11-08T02:07:00-03:00","successful_history_minutes":[18,19,20],"predecessors":["wf_LAB_STAGING"]},
+    {"name":"wf_LAB_AD_HOC","run_id":null,"status":"UNKNOWN","start_due":"2025-11-08T02:00:00-03:00","finish_due":"2025-11-08T03:00:00-03:00","started_at":null,"ended_at":null,"successful_history_minutes":[],"predecessors":[]}
+  ]
+}

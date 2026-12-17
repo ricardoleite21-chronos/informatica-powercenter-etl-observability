@@ -1,0 +1,32 @@
+{
+  "run_id": 1,
+  "input_rows": 11,
+  "accepted": 5,
+  "rejected": 6,
+  "metrics": [
+    {
+      "course_id": "C01",
+      "course_name": "Engenharia de Dados",
+      "assessments": 3,
+      "avg_score": 68.0,
+      "approvals": 2,
+      "approval_pct": 66.67
+    },
+    {
+      "course_id": "C02",
+      "course_name": "Análise de Dados",
+      "assessments": 2,
+      "avg_score": 76.5,
+      "approvals": 2,
+      "approval_pct": 100.0
+    },
+    {
+      "course_id": "C03",
+      "course_name": "Computação",
+      "assessments": 0,
+      "avg_score": null,
+      "approvals": 0,
+      "approval_pct": null
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PowerCenter ETL Lab | Relatório</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#192a44;background:#f3f6fa}
+body{margin:0}main{max-width:1200px;margin:auto;padding:32px 20px}
+header{border-bottom:2px solid #1a7694;padding-bottom:18px}
+h1{font-size:clamp(25px,4vw,40px);margin:0}h2{margin-top:34px}
+p{color:#46596c}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid #d9e3eb;border-radius:8px;padding:16px}
+.kpi b{display:block;font-size:32px;color:#17617c}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:14px}
+th,td{text-align:left;padding:11px;border-bottom:1px solid #dde5ec;vertical-align:top}
+th{background:#dcebf1}footer{margin-top:32px;color:#46596c}
+</style></head><body><main><header><h1>PowerCenter ETL &amp; Observability Lab</h1>
+<p>Relatório local • dados educacionais fictícios • monitoramento simulado</p></header>
+<h2>Execução ETL local</h2><div class="cards">
+<div class="kpi"><b>11</b>Registros recebidos</div>
+<div class="kpi"><b>5</b>Aceitos</div>
+<div class="kpi"><b>6</b>Rejeitados</div>
+<div class="kpi"><b>4</b>Workflows com alerta (simulados)</div></div>
+<h2>Indicadores acadêmicos</h2><div class='scroll'><table><thead><tr><th>Curso</th><th>Avaliações</th><th>Média</th><th>Aprovações</th><th>% aprovação</th></tr></thead><tbody><tr><td>Engenharia de Dados</td><td>3</td><td>68.0</td><td>2</td><td>66.67</td></tr><tr><td>Análise de Dados</td><td>2</td><td>76.5</td><td>2</td><td>100.0</td></tr><tr><td>Computação</td><td>0</td><td>—</td><td>0</td><td>—</td></tr></tbody></table></div>
+<h2>Quadro operacional simulado</h2><p>Snapshot: 2025-11-08T05:30:00-03:00.</p><div class='scroll'><table><thead><tr><th>Workflow</th><th>Status</th><th>Severidade</th><th>Eventos</th><th>Predecessores não concluídos</th><th>Duração (min)</th><th>Mediana (min)</th></tr></thead><tbody><tr><td>wf_LAB_STAGING</td><td>SUCCESS</td><td>OK</td><td>—</td><td>—</td><td>22.0</td><td>23</td></tr><tr><td>wf_LAB_DIM_STUDENT</td><td>SUCCESS</td><td>OK</td><td>—</td><td>—</td><td>24.0</td><td>22</td></tr><tr><td>wf_LAB_DIM_COURSE</td><td>SUCCESS</td><td>OK</td><td>—</td><td>—</td><td>25.0</td><td>25</td></tr><tr><td>wf_LAB_FACT_ASSESSMENTS</td><td>RUNNING</td><td>WARNING</td><td>LATE_FINISH, DURATION_ANOMALY</td><td>—</td><td>208.0</td><td>80</td></tr><tr><td>wf_LAB_KPI_ACADEMIC</td><td>WAITING</td><td>WARNING</td><td>LATE_START, PREDECESSOR_PENDING</td><td>wf_LAB_FACT_ASSESSMENTS</td><td>—</td><td>12</td></tr><tr><td>wf_LAB_EXPORT</td><td>FAILED</td><td>CRITICAL</td><td>WORKFLOW_FAILED</td><td>—</td><td>12.0</td><td>19</td></tr><tr><td>wf_LAB_AD_HOC</td><td>UNKNOWN</td><td>WARNING</td><td>UNKNOWN_STATUS</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<h2>Inventário de metadados</h2><div class='scroll'><table><thead><tr><th>XML</th><th>Mapeamentos</th><th>Workflows</th><th>Sessões</th><th>Transformações</th></tr></thead><tbody><tr><td>powermart_example.xml</td><td>1</td><td>1</td><td>4</td><td>5</td></tr></tbody></table></div>
+<footer>Autor: Ricardo Oliveira Junqueira Leite. O ETL local usa SQLite; não há conexão com PowerCenter nem sistemas corporativos. XML ilustrativo, não importável.</footer>
+</main></body></html>

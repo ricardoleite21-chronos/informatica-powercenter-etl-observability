@@ -1,0 +1,107 @@
+[
+  {
+    "file": "powermart_example.xml",
+    "mappings": [
+      {
+        "folder": "LAB_EDUCATION",
+        "name": "m_LAB_FACT_ASSESSMENT",
+        "transformation_types": {
+          "Expression": 1,
+          "Filter": 1,
+          "Lookup Procedure": 2,
+          "Router": 1
+        },
+        "instances": 9,
+        "connectors": 8,
+        "graph": {
+          "has_cycle": false,
+          "dangling_links": [],
+          "topological_order": [
+            "SRC_ASSESSMENT",
+            "EXP_VALIDATE",
+            "LKP_STUDENT",
+            "LKP_COURSE",
+            "RTR_VALID",
+            "FLT_APPROVED",
+            "TGT_FACT_ASSESSMENT",
+            "TGT_REJECT",
+            "TGT_APPROVED_AUX"
+          ]
+        }
+      }
+    ],
+    "workflows": [
+      {
+        "folder": "LAB_EDUCATION",
+        "name": "wf_LAB_DW",
+        "tasks": [
+          "Start",
+          "s_DIM_STUDENT",
+          "s_DIM_COURSE",
+          "s_FACT",
+          "s_AGG"
+        ],
+        "links": [
+          [
+            "Start",
+            "s_DIM_STUDENT"
+          ],
+          [
+            "Start",
+            "s_DIM_COURSE"
+          ],
+          [
+            "s_DIM_STUDENT",
+            "s_FACT"
+          ],
+          [
+            "s_DIM_COURSE",
+            "s_FACT"
+          ],
+          [
+            "s_FACT",
+            "s_AGG"
+          ]
+        ],
+        "sessions": [
+          {
+            "name": "s_DIM_STUDENT",
+            "mapping": "m_LAB_DIM_STUDENT"
+          },
+          {
+            "name": "s_DIM_COURSE",
+            "mapping": "m_LAB_DIM_COURSE"
+          },
+          {
+            "name": "s_FACT",
+            "mapping": "m_LAB_FACT_ASSESSMENT"
+          },
+          {
+            "name": "s_AGG",
+            "mapping": "m_LAB_AGG"
+          }
+        ],
+        "graph": {
+          "has_cycle": false,
+          "dangling_links": [],
+          "topological_order": [
+            "Start",
+            "s_DIM_COURSE",
+            "s_DIM_STUDENT",
+            "s_FACT",
+            "s_AGG"
+          ]
+        }
+      }
+    ],
+    "sessions": 4,
+    "transformations": {
+      "Expression": 1,
+      "Filter": 1,
+      "Lookup Procedure": 2,
+      "Router": 1
+    },
+    "sources": 1,
+    "targets": 3
+  }
+]
