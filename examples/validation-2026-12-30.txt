@@ -1,0 +1,16 @@
+Validação local — 30/12/2026
+Python 3.12.16; coverage.py 7.18.1
+Comando: python -m coverage run --source=pwc_lab -m unittest discover -s tests -v
+34 testes aprovados, sem falhas ou skips, em 0,141s.
+
+Arquivo                     Instruções Ausentes Cobertura
+pwc_lab/__init__.py                 1       0       100%
+pwc_lab/__main__.py                47       0       100%
+pwc_lab/etl.py                     96       0       100%
+pwc_lab/metadata.py                74       0       100%
+pwc_lab/monitor.py                 64       0       100%
+pwc_lab/report.py                  11       0       100%
+TOTAL                             293       0       100%
+
+Cinco novos testes: quatro comandos CLI (demo, etl, inspect, monitor), identificador ausente, reconciliação e integridade referencial com falhas controladas, contrato de XML, e seis condições inválidas de SLA/execução mais workflow duplicado. A verificação de qualidade foi isolada em uma função, mantendo a mesma lógica e a ordem de execução.
+ETL base: 11 entradas, 5 aceitas, 6 rejeitadas. XML e monitoramento sintéticos. PowerCenter licenciado e Oracle não foram executados nesta revisão; evidência Oracle histórica permanece separada. GitHub Actions remoto pendente.
