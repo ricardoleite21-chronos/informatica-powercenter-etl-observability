@@ -5,7 +5,9 @@
 ![SQL](https://img.shields.io/badge/SQLite-ETL%20local-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
 ![Oracle](https://img.shields.io/badge/Oracle%2021c-SQL%20validated-F80000?style=for-the-badge&logo=oracle&logoColor=white)
 ![XML](https://img.shields.io/badge/XML-Metadata-285C82?style=for-the-badge)
-![CI](https://img.shields.io/badge/GitHub%20Actions-Configured-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+[![CI](https://github.com/ricardoleite21-chronos/informatica-powercenter-etl-observability/actions/workflows/ci.yml/badge.svg)](https://github.com/ricardoleite21-chronos/informatica-powercenter-etl-observability/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/Testes-34%2F34-198754)](examples/validation-2026-12-30.txt)
+[![Coverage](https://img.shields.io/badge/Cobertura-100%25-198754)](examples/validation-2026-12-30.txt)
 ![License](https://img.shields.io/badge/License-MIT-059669?style=for-the-badge)
 [![MindLuster](https://img.shields.io/badge/MindLuster-Certificado%2027h-0078A8?style=for-the-badge)](docs/certificado-mindluster.png)
 
@@ -147,7 +149,7 @@ da execução local nem disponibilidade de um ambiente real. Veja
 
 | Camada | Status | Evidência |
 |---|---|---|
-| Python/SQLite | Concluído | 29 testes locais aprovados |
+| Python/SQLite | Concluído | 34/34 testes locais aprovados; 100% cobertura de instruções (293/293) |
 | Oracle Database 21c XE | Concluído (modelo SQL e carga de referência) | [Resultado Oracle](https://dbfiddle.uk/-SFfA2Nx) |
 | PowerCenter nativo | Aguardando ambiente autorizado | [Protocolo de aceite](docs/07-powercenter-acceptance.md) |
 
@@ -182,7 +184,7 @@ A fixture XML serve somente à análise estrutural: **não importar no Designer*
 - Sem credenciais, logs, documentos, XMLs ou informações internas de empresas. O certificado pessoal fornecido pelo autor é o único documento de identificação acadêmica incluído.
 - Os repositórios educacionais consultados são creditados em [Referências](docs/05-references.md).
   Seus arquivos não foram redistribuídos, pois os ZIPs não traziam licença.
-- Testes locais realizados em Python 3.12; CI 3.10/3.12 configurada, ainda não executada no GitHub.
+- Testes locais realizados em Python 3.12, com [evidência de 30/12/2026](examples/validation-2026-12-30.txt). CI 3.10/3.12 restaurada com limiar de 100% de cobertura; execução remota pendente. PowerCenter licenciado e Oracle nativo não foram reexecutados nesta revisão.
 - Modelo Oracle 21c validado via db<>fiddle com dados sintéticos; o pipeline Python não se conecta ao Oracle.
 - A execução nativa no PowerCenter ainda requer ambiente licenciado e autorizado.
 - MIT para os arquivos autorais deste projeto. Os snippets SQL submetidos ao db<>fiddle também foram disponibilizados sob os termos CC0 da plataforma. Consulte [LICENSE](LICENSE) e [evidência Oracle](docs/06-oracle-evidence.md).
