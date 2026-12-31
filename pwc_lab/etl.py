@@ -38,6 +38,14 @@ def load_dimension(conn, rows, table, identifier, name):
     return len(seen)
 
 
+def validate_quality(conn, total, accepted, rejected):
+    """Validate accounting and referential integrity before publishing a snapshot."""
+    if total != accepted + rejected:
+        raise ValueError("Reconciliação de volume falhou")
+    if conn.execute("PRAGMA foreign_key_check").fetchone():
+        raise ValueError("Integridade referencial falhou")
+
+
 def run_etl(data_dir: Path, db_path: Path):
     """Carrega snapshot de fatos/rejeições com rollback total em falha.
 
@@ -110,10 +118,7 @@ def run_etl(data_dir: Path, db_path: Path):
                 accepted += 1
             steps.append(("facts", accepted, f"{rejected} rejeições"))
             active = "quality"
-            if total != accepted + rejected:
-                raise ValueError("Reconciliação de volume falhou")
-            if conn.execute("PRAGMA foreign_key_check").fetchone():
-                raise ValueError("Integridade referencial falhou")
+            validate_quality(conn, total, accepted, rejected)
             steps.append(("quality", total, "reconciliação e integridade OK"))
             for step, count, detail in steps:
                 conn.execute("INSERT INTO etl_step VALUES (?, ?, 'SUCCESS', ?, ?)",
