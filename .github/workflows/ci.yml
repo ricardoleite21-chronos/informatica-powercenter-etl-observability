@@ -1,0 +1,35 @@
+name: Validate lab
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install coverage compatible with the matrix version
+        run: pip install "coverage>=7,<8"
+      - name: Compile
+        run: python -m compileall -q pwc_lab tests
+      - name: Tests
+        run: python -m coverage run --source=pwc_lab -m unittest discover -s tests -v
+      - name: Enforce full statement coverage
+        run: python -m coverage report -m --fail-under=100
+      - name: End-to-end demo
+        run: python -m pwc_lab demo --output output
+      - name: Upload demonstration results
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-python-${{ matrix.python-version }}
+          path: |
+            output/*.json
+            output/*.jsonl
+            output/report.html
