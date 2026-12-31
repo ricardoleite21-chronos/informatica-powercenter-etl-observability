@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+output/
+*.db
+*.sqlite*
+*.log
+private/
+.DS_Store
+.coverage
+htmlcov/
